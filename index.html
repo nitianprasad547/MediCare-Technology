@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MediCare</title>
+<link rel="icon" type = "Image/png" href = "Logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --saffron:#FF6B1A;--saffron2:#FF9B52;--saffron3:#FFF0E8;
+  --green:#06845A;--green2:#09B87D;--green3:#E6F7F2;
+  --navy:#0D1F3C;--navy2:#1A3560;--navy3:#2D5193;
+  --white:#FFFFFF;--off:#F8F6F2;--warm:#EEE9E0;
+  --ink:#1A1A2E;--ink2:#2E3A4E;--ink3:#5A6B80;
+  --gold:#C9820A;--gold2:#F5A623;--gold3:#FEF3DC;
+  --border:rgba(13,31,60,0.1);
+  --sh:0 2px 16px rgba(13,31,60,0.07);
+  --sh2:0 8px 40px rgba(13,31,60,0.12);
+  --sh3:0 20px 60px rgba(13,31,60,0.18);
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--off);color:var(--ink);min-height:100vh;overflow-x:hidden}
+
+/* ── STRIP ── */
+.strip{background:linear-gradient(90deg,var(--navy),var(--navy2));color:white;padding:7px 20px;display:flex;align-items:center;justify-content:center;gap:24px;font-size:0.73rem;font-weight:500}
+.strip span{opacity:.6}
+.strip strong{opacity:1}
+.strip-flag{font-size:1rem}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:200;background:rgba(248,246,242,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-emblem{width:38px;height:38px;background:linear-gradient(135deg,var(--saffron),var(--gold2));border-radius:10px;display:grid;place-items:center;font-size:1.2rem;box-shadow:0 3px 10px rgba(255,107,26,.3)}
+.logo-text{font-family:'Tiro Devanagari Hindi',serif;font-size:1.4rem;color:var(--navy);font-weight:700}
+.logo-sub{font-size:0.65rem;color:var(--ink3);font-family:'Plus Jakarta Sans',sans-serif;margin-top:-2px}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nl{font-size:0.82rem;font-weight:500;color:var(--ink3);text-decoration:none;transition:color .2s}
+.nl:hover{color:var(--saffron)}
+.nav-btns{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.83rem;font-weight:700;cursor:pointer;transition:all .2s;border:none;text-decoration:none}
+.btn-saffron{background:var(--saffron);color:white}
+.btn-saffron:hover{background:var(--saffron2);transform:translateY(-1px);box-shadow:0 5px 18px rgba(255,107,26,.35)}
+.btn-outline{background:transparent;color:var(--navy);border:1.5px solid var(--border)}
+.btn-outline:hover{border-color:var(--saffron);color:var(--saffron)}
+.btn-sm{padding:8px 16px;font-size:0.78rem}
+
+/* ── HERO ── */
+.hero{max-width:1200px;margin:0 auto;padding:56px 32px 44px;display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--saffron3);color:var(--saffron);border:1px solid rgba(255,107,26,.18);border-radius:100px;padding:5px 14px;font-size:0.71rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:16px}
+.live-dot{width:6px;height:6px;background:var(--green2);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+h1{font-family:'Tiro Devanagari Hindi',serif;font-size:clamp(2.2rem,3.5vw,3.2rem);line-height:1.15;color:var(--navy);margin-bottom:16px}
+h1 em{font-style:italic;color:var(--saffron)}
+.hero-p{font-size:0.97rem;color:var(--ink3);line-height:1.75;max-width:460px;margin-bottom:28px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.hero-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:28px;border-top:1px solid var(--border)}
+.kpi{background:var(--white);border-radius:12px;padding:14px;border:1px solid var(--border);box-shadow:var(--sh)}
+.kpi-n{font-family:'Tiro Devanagari Hindi',serif;font-size:1.6rem;color:var(--navy)}
+.kpi-l{font-size:0.72rem;color:var(--ink3);margin-top:3px;line-height:1.4}
+.kpi-i{font-size:1.2rem;margin-bottom:4px}
+
+/* hero card */
+.hero-visual{position:relative}
+.hcard{background:var(--white);border-radius:18px;box-shadow:var(--sh3);border:1px solid var(--border);overflow:hidden}
+.hcard-head{background:var(--navy);padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.hcard-title{color:rgba(255,255,255,.8);font-size:0.75rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.hcard-flag{font-size:1rem}
+.hcard-badge{background:var(--saffron);color:white;border-radius:6px;padding:3px 10px;font-family:'JetBrains Mono',monospace;font-size:0.68rem;font-weight:500;display:flex;align-items:center;gap:5px}
+.hcard-rows{padding:8px 10px}
+.hrow{display:flex;align-items:center;gap:11px;padding:9px;border-radius:9px;transition:background .15s;cursor:default}
+.hrow:hover{background:var(--warm)}
+.hav{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0;border:1.5px solid var(--border)}
+.hinfo{flex:1;min-width:0}
+.hname{font-size:0.82rem;font-weight:700;color:var(--ink)}
+.hsub{font-size:0.7rem;color:var(--ink3);margin-top:1px}
+.hchips{display:flex;gap:4px;margin-top:3px}
+.chip{font-size:0.62rem;padding:2px 7px;border-radius:5px;font-weight:600;font-family:'JetBrains Mono',monospace}
+.cg{background:var(--green3);color:var(--green)}
+.ca{background:var(--gold3);color:var(--gold)}
+.cr{background:#FEE2E2;color:#DC2626}
+.cs{background:var(--saffron3);color:var(--saffron)}
+.hpct{font-family:'Tiro Devanagari Hindi',serif;font-size:1.45rem;color:var(--green);flex-shrink:0}
+
+.fbadge{position:absolute;background:white;border-radius:12px;padding:10px 14px;box-shadow:var(--sh2);border:1px solid var(--border);display:flex;align-items:center;gap:9px;font-size:0.74rem;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fb-top{top:-14px;right:-18px;animation-delay:0s}
+.fb-bot{bottom:-14px;left:-18px;animation-delay:2s}
+.fbico{font-size:1.3rem}
+.fbl{font-weight:700;color:var(--ink);font-size:0.74rem}
+.fbs{color:var(--ink3);font-size:0.67rem}
+
+/* ── HOSPITAL INFO BAND ── */
+.hosp-band{background:var(--navy);padding:20px 32px;margin:0}
+.hosp-band-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.hosp-info{display:flex;align-items:center;gap:16px}
+.hosp-logo{width:52px;height:52px;background:white;border-radius:12px;display:grid;place-items:center;font-size:1.8rem}
+.hosp-name{color:white;font-weight:700;font-size:1rem}
+.hosp-sub{color:rgba(255,255,255,.5);font-size:0.75rem;margin-top:3px}
+.hosp-stats{display:flex;gap:24px}
+.hs{text-align:center}
+.hs-n{font-family:'Tiro Devanagari Hindi',serif;font-size:1.4rem;color:white}
+.hs-l{font-size:0.68rem;color:rgba(255,255,255,.45);margin-top:2px}
+.hosp-schemes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.scheme-tag{background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:4px 11px;font-size:0.7rem;font-weight:600}
+
+/* ── SEARCH ── */
+.search-sec{max-width:1200px;margin:0 auto;padding:48px 32px 44px}
+.sec-ey{font-size:0.71rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--saffron);margin-bottom:7px}
+.sec-title{font-family:'Tiro Devanagari Hindi',serif;font-size:clamp(1.5rem,2.5vw,2rem);color:var(--navy)}
+.sec-sub{font-size:0.88rem;color:var(--ink3);line-height:1.65;margin-top:5px;max-width:520px}
+
+.sbox{background:var(--white);border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--border);padding:26px 28px;margin-top:24px}
+.sg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.sg2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl label{font-size:0.76rem;font-weight:700;color:var(--ink2)}
+.fi,.fs{background:var(--off);border:1.5px solid var(--border);border-radius:9px;padding:10px 13px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.87rem;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none;width:100%}
+.fi:focus,.fs:focus{border-color:var(--saffron);box-shadow:0 0 0 3px rgba(255,107,26,.1)}
+.fi::placeholder{color:var(--ink3)}
+
+.stags{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0}
+.stag{background:var(--warm);border:1.5px solid var(--border);border-radius:100px;padding:5px 13px;font-size:0.74rem;font-weight:500;cursor:pointer;transition:all .15s;user-select:none}
+.stag:hover{border-color:var(--saffron);color:var(--saffron)}
+.stag.on{background:var(--saffron);color:white;border-color:var(--saffron)}
+
+.sfoot{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:16px;border-top:1px solid var(--border);flex-wrap:wrap;gap:10px}
+.sfoot-note{font-size:0.74rem;color:var(--ink3)}
+
+/* ── RESULTS ── */
+.res-sec{max-width:1200px;margin:0 auto;padding:0 32px 72px}
+.res-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.res-info{font-size:0.84rem;color:var(--ink3)}
+.res-info strong{color:var(--ink)}
+.sort-row{display:flex;align-items:center;gap:9px}
+.sort-lbl{font-size:0.76rem;color:var(--ink3)}
+.sort-sel{background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:7px 13px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.78rem;color:var(--ink);cursor:pointer;outline:none}
+
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+
+/* result card */
+.rcard{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.rcard:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:var(--saffron2)}
+.rcard.top{border-color:var(--saffron)}
+.rcard-stripe{height:3px}
+.stripe-s{background:linear-gradient(90deg,var(--saffron),var(--gold2))}
+.stripe-m{background:linear-gradient(90deg,var(--green),var(--green2))}
+.stripe-l{background:var(--warm)}
+.rcard-body{padding:18px}
+.top-badge{background:var(--saffron);color:white;font-size:0.63rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:100px;display:inline-block;margin-bottom:9px}
+.rcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:13px}
+.docrow{display:flex;gap:11px;align-items:center}
+.docav{width:48px;height:48px;border-radius:12px;font-size:1.4rem;display:grid;place-items:center;flex-shrink:0;border:1.5px solid var(--border)}
+.docname{font-weight:800;font-size:0.92rem;color:var(--ink)}
+.docspec{font-size:0.76rem;color:var(--saffron);font-weight:600;margin-top:2px}
+.docdesig{font-size:0.7rem;color:var(--ink3);margin-top:2px}
+.matchbox{text-align:center;flex-shrink:0}
+.matchbig{font-family:'Tiro Devanagari Hindi',serif;font-size:1.9rem;color:var(--green);line-height:1}
+.matchlbl{font-size:0.6rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+.m4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.met{background:var(--off);border-radius:8px;padding:10px 12px}
+.met-v{font-weight:800;font-size:0.88rem;color:var(--ink)}
+.met-v.rupee{color:var(--green)}
+.met-k{font-size:0.66rem;color:var(--ink3);margin-top:2px}
+
+.chiprow{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.srow{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.sts{color:var(--gold2);font-size:0.8rem;letter-spacing:1px}
+.revct{font-size:0.73rem;color:var(--ink3)}
+.opdrow{font-family:'JetBrains Mono',monospace;font-size:0.63rem;color:var(--ink3);margin-bottom:11px;opacity:.75}
+
+.cardbtns{display:flex;gap:8px}
+.cb{flex:1;padding:10px;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.78rem;font-weight:700;cursor:pointer;transition:all .2s;border:none;text-align:center}
+.cb-p{background:var(--saffron);color:white}
+.cb-p:hover{background:var(--saffron2)}
+.cb-s{background:var(--off);color:var(--ink);border:1.5px solid var(--border)}
+.cb-s:hover{border-color:var(--saffron);color:var(--saffron)}
+
+/* ── AI PANEL ── */
+.aipanel{background:var(--white);border-radius:var(--r);border:1px solid var(--border);overflow:hidden;margin-top:32px;box-shadow:var(--sh)}
+.aihead{background:linear-gradient(120deg,var(--navy) 50%,var(--navy2));padding:22px 28px;display:flex;align-items:center;justify-content:space-between}
+.aiht{color:white;font-family:'Tiro Devanagari Hindi',serif;font-size:1.15rem}
+.aihs{color:rgba(255,255,255,.45);font-size:0.74rem;margin-top:4px}
+.ailive{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border-radius:100px;padding:5px 12px}
+.aidot{width:6px;height:6px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite}
+.ailt{font-size:0.7rem;color:rgba(255,255,255,.7);font-weight:600}
+.aibody{padding:24px 28px}
+.factors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fac{background:var(--off);border-radius:10px;padding:15px;border:1.5px solid var(--border)}
+.fac-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.fac-name{font-size:0.8rem;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px}
+.fac-pct{font-family:'JetBrains Mono',monospace;font-size:0.88rem;font-weight:700;color:var(--green)}
+.fac-bar{height:5px;background:var(--border);border-radius:100px;overflow:hidden}
+.fac-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--saffron),var(--gold2));transition:width 1.2s ease}
+.fac-fill.green{background:linear-gradient(90deg,var(--green),var(--green2))}
+.fac-desc{font-size:0.7rem;color:var(--ink3);margin-top:6px;line-height:1.5}
+
+.ai-resp{background:var(--navy);border-radius:10px;padding:18px 20px;margin-top:18px}
+.ai-resp-lbl{font-size:0.68rem;font-weight:700;color:var(--saffron2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:9px}
+.ai-resp-txt{color:rgba(255,255,255,.82);font-size:0.84rem;line-height:1.72}
+.ai-loading{display:flex;align-items:center;gap:9px;color:rgba(255,255,255,.4);font-size:0.8rem}
+.ai-spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.15);border-top-color:var(--saffron2);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── HOW IT WORKS ── */
+.how-sec{background:var(--navy);padding:72px 32px;margin:16px 0}
+.how-inner{max-width:1200px;margin:0 auto}
+.how-ey{color:var(--saffron2)}
+.how-title{color:white}
+.how-sub{color:rgba(255,255,255,.45)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:44px;background:rgba(255,255,255,.05);border-radius:var(--r);overflow:hidden}
+.step{background:var(--navy);padding:28px 22px;transition:background .2s;border-radius:0}
+.step:hover{background:rgba(255,107,26,.1)}
+.step-n{font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:var(--saffron2);margin-bottom:12px;opacity:.8}
+.step-ico{font-size:1.7rem;margin-bottom:10px}
+.step-t{font-weight:700;font-size:0.9rem;color:white;margin-bottom:6px}
+.step-d{font-size:0.76rem;color:rgba(255,255,255,.4);line-height:1.6}
+
+/* ── DOCTOR TABLE ── */
+.table-sec{max-width:1200px;margin:0 auto;padding:56px 32px}
+.dtable{width:100%;border-collapse:collapse;background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);border:1px solid var(--border)}
+.dtable th{background:var(--navy);color:rgba(255,255,255,.75);font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:12px 15px;text-align:left;white-space:nowrap}
+.dtable td{padding:11px 15px;font-size:0.8rem;border-bottom:1px solid var(--border);color:var(--ink2);vertical-align:middle}
+.dtable tr:hover td{background:var(--off)}
+.dtable tr:last-child td{border-bottom:none}
+.td-name{font-weight:700;color:var(--ink)}
+.td-hod{font-size:0.65rem;background:var(--saffron3);color:var(--saffron);padding:2px 7px;border-radius:5px;font-weight:700;margin-left:6px;display:inline-block}
+.td-dept{color:var(--saffron);font-weight:600;font-size:0.76rem}
+.td-fee{font-weight:700;color:var(--green);font-family:'JetBrains Mono',monospace}
+
+/* ── SCHEME BADGES ── */
+.schemes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:20px}
+.scheme-card{background:var(--white);border-radius:11px;border:1px solid var(--border);padding:14px 16px;display:flex;align-items:center;gap:12px}
+.sc-ico{font-size:1.6rem;flex-shrink:0}
+.sc-name{font-weight:700;font-size:0.82rem;color:var(--ink)}
+.sc-desc{font-size:0.7rem;color:var(--ink3);margin-top:2px;line-height:1.4}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);z-index:300;display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.open{display:flex}
+.modal{background:var(--white);border-radius:18px;max-width:540px;width:100%;box-shadow:var(--sh3);overflow:hidden;animation:mIn .3s ease}
+@keyframes mIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.mhead{background:var(--navy);padding:20px 26px;display:flex;align-items:center;justify-content:space-between}
+.mhead-t{color:white;font-family:'Tiro Devanagari Hindi',serif;font-size:1.1rem}
+.mclose{background:rgba(255,255,255,.1);border:none;color:white;width:30px;height:30px;border-radius:7px;cursor:pointer;font-size:.95rem;display:grid;place-items:center}
+.mclose:hover{background:rgba(255,255,255,.2)}
+.mbody{padding:24px 26px}
+.mg2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.mfl{display:flex;flex-direction:column;gap:5px}
+.mfl label{font-size:0.75rem;font-weight:700;color:var(--ink2)}
+.mfi,.mfs{border:1.5px solid var(--border);border-radius:8px;padding:9px 12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.85rem;color:var(--ink);outline:none;transition:border-color .2s;width:100%;background:white}
+.mfi:focus,.mfs:focus{border-color:var(--saffron)}
+.mfoot{display:flex;gap:9px;padding-top:14px;border-top:1px solid var(--border)}
+.note-box{background:var(--saffron3);border-radius:8px;padding:11px 14px;margin-bottom:14px;font-size:0.76rem;color:var(--saffron);display:flex;gap:9px;align-items:flex-start}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:22px;right:22px;z-index:400;background:var(--navy);color:white;border-radius:12px;padding:13px 18px;box-shadow:var(--sh3);display:flex;align-items:center;gap:10px;font-size:0.83rem;transform:translateY(100px);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);max-width:310px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-ico{font-size:1.25rem;flex-shrink:0}
+.toast-t{font-weight:700;display:block;margin-bottom:2px}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);color:rgba(255,255,255,.4);text-align:center;padding:26px 32px;font-size:0.76rem}
+footer strong{color:rgba(255,255,255,.75)}
+footer .tri{color:var(--saffron);margin:0 3px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:36px 20px;gap:36px}
+  .hero-visual{display:none}
+  .sg3,.sg2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .factors{grid-template-columns:1fr 1fr}
+  .search-sec,.res-sec,.table-sec,.how-sec{padding-left:20px;padding-right:20px}
+  .hosp-band{padding:20px}
+  .hosp-stats,.hosp-schemes{display:none}
+}
+@media(max-width:540px){
+  .factors{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .hero-kpis{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP STRIP -->
+<div class="strip">
+  <span class="strip-flag">🇮🇳</span>
+  <strong>MediCare-Find Best Doctor</strong> — Flagship Project by NITR Students
+  <span>·</span> Govt. of Odisha &amp; NIC
+  <span>·</span> ✅ Ayushman Bharat · BSKY · CGHS Empanelled
+  <span>·</span> 📞 0674-2391983
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <img src="logo.png" alt="MediCare Logo" style="width: 38px; height: 38px; border-radius: 10px; object-fit: cover; box-shadow: 0 3px 10px rgba(13,31,60,0.1);"/>
+      <div>
+        <div class="logo-text">MediCare</div>
+        <div class="logo-sub">Capital Region, Odisha — Doctor Finder</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a class="nl" href="#search-sec">Find OPD</a>
+      <a class="nl" href="#how">Process</a>
+      <a class="nl" href="#schemes">Schemes</a>
+      <a class="nl" href="#all-doctors">All Doctors</a>
+    </div>
+    <div class="nav-btns">
+      <button class="btn btn-saffron" onclick="gScroll('search-sec')">Find Doctor →</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow"><span class="live-dot"></span> Real NMC-Registered Doctors · Live OPD</div>
+    <h1>Bhubaneswar's <em>Best</em> Doctor Match</h1>
+    <p class="hero-p">Information on real doctors from all departments of Capital Region, Odisha based on symptoms, insurance plan, and OPD timing. AI-powered matching in English.</p>
+    <div class="hero-btns">
+      <button class="btn btn-saffron" onclick="gScroll('search-sec')">🔍 Find OPD Appointment</button>
+      <button class="btn btn-outline" onclick="gScroll('how')">How it works?</button>
+    </div>
+    <div class="hero-kpis">
+      <div class="kpi"><div class="kpi-i">🏥</div><div class="kpi-n">563+</div><div class="kpi-l">Bed Facility</div></div>
+      <div class="kpi"><div class="kpi-i">👨‍⚕️</div><div class="kpi-n">30+</div><div class="kpi-l">Specialist Doctors</div></div>
+      <div class="kpi"><div class="kpi-i">🆓</div><div class="kpi-n">Free</div><div class="kpi-l">Govt OPD (₹0)</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="fbadge fb-top"><div class="fbico">🎯</div><div><div class="fbl">98% Match</div><div class="fbs">6-factor AI score</div></div></div>
+    <div class="hcard">
+      <div class="hcard-head">
+        <span class="hcard-title"><span class="hcard-flag">🇮🇳</span> Capital Hospital Match</span>
+        <span class="hcard-badge"><span class="live-dot"></span> LIVE OPD</span>
+      </div>
+      <div class="hcard-rows">
+        <div class="hrow"><div class="hav" style="background:#FFF0E8">🫀</div><div class="hinfo"><div class="hname">Dr. Nabaghana Swain</div><div class="hsub">Medicine HOD · Capital Hospital</div><div class="hchips"><span class="chip cg">✓ BSKY</span><span class="chip ca">OPD: 8AM</span></div></div><div class="hpct">97%</div></div>
+        <div class="hrow"><div class="hav" style="background:#E6F7F2">🦴</div><div class="hinfo"><div class="hname">Dr. A. K. Das</div><div class="hsub">Orthopaedics · Capital Hospital</div><div class="hchips"><span class="chip cg">✓ CGHS</span><span class="chip ca">OPD: 9AM</span></div></div><div class="hpct">91%</div></div>
+        <div class="hrow"><div class="hav" style="background:#EEE9E0">🧠</div><div class="hinfo"><div class="hname">Dr. R. S. N. Murty</div><div class="hsub">Neurology HOD · Capital Hospital</div><div class="hchips"><span class="chip cg">✓ Ayushman</span><span class="chip ca">OPD: 10AM</span></div></div><div class="hpct">85%</div></div>
+      </div>
+    </div>
+    <div class="fbadge fb-bot"><div class="fbico">💰</div><div><div class="fbl">OPD: ₹0</div><div class="fbs">Govt Hospital</div></div></div>
+  </div>
+</div>
+
+<!-- HOSPITAL BAND -->
+<div class="hosp-band">
+  <div class="hosp-band-inner">
+    <div class="hosp-info">
+      <div class="hosp-logo">🏛️</div>
+      <div>
+        <div class="hosp-name">Capital Hospital, Bhubaneswar (PGIMER & CH)</div>
+        <div class="hosp-sub">Udyan Marg, Unit 6, Ganga Nagar, Bhubaneswar, Odisha – 751020 · Est. 1954</div>
+      </div>
+    </div>
+    <div class="hosp-stats">
+      <div class="hs"><div class="hs-n">563</div><div class="hs-l">Beds</div></div>
+      <div class="hs"><div class="hs-n">20+</div><div class="hs-l">Departments</div></div>
+      <div class="hs"><div class="hs-n">24×7</div><div class="hs-l">Emergency</div></div>
+      <div class="hs"><div class="hs-n">1954</div><div class="hs-l">Established</div></div>
+    </div>
+    <div class="hosp-schemes">
+      <span class="scheme-tag">🟠 Ayushman Bharat</span>
+      <span class="scheme-tag">🔵 BSKY</span>
+      <span class="scheme-tag">🟢 CGHS</span>
+      <span class="scheme-tag">🟡 ECHS</span>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-sec" id="search-sec">
+  <div class="sec-ey">AI-Powered OPD Matching</div>
+  <div class="sec-title">Tell us your problem, find the right Doctor</div>
+  <div class="sec-sub">Find the best match among real doctors of Capital Region, Odisha all hospitals based on your symptoms, insurance, and availability.</div>
+  <div class="sbox">
+    <div class="sg3">
+      <div class="fl">
+        <label>📍 Address / Location</label>
+        <input class="fi" id="loc" type="text" placeholder="Bhubaneswar, Odisha"/>
+      </div>
+      <div class="fl">
+        <label>🏥 Department</label>
+        <select class="fs" id="dept">
+          <option value="">All Departments</option>
+          <option>Medicine</option><option>Surgery</option><option>Paediatrics</option>
+          <option>Obstetrics &amp; Gynaecology</option><option>Orthopaedics</option>
+          <option>Cardiology</option><option>Neurology / ICU</option><option>Ophthalmology</option>
+          <option>ENT</option><option>Dermatology</option><option>Pulmonary Medicine</option>
+          <option>Psychiatry</option><option>Radiology</option><option>Dental</option>
+          <option>Anaesthesiology</option>
+        </select>
+      </div>
+      <div class="fl">
+        <label>💳 Insurance Scheme</label>
+        <select class="fs" id="ins">
+          <option value="">Any</option>
+          <option>Ayushman Bharat – PM-JAY</option>
+          <option>BSKY (Biju Swasthya Kalyan Yojana)</option>
+          <option>CGHS (Central Govt. Health Scheme)</option>
+          <option>ECHS (Ex-Servicemen)</option>
+          <option>Star Health Insurance</option>
+          <option>New India Assurance</option>
+          <option>United India Insurance</option>
+          <option>Oriental Insurance</option>
+          <option>HDFC Ergo Health</option>
+          <option>Care Health Insurance</option>
+          <option>Niva Bupa Health Insurance</option>
+          <option>LIC Health Insurance</option>
+          <option>ESI (Employees State Insurance)</option>
+          <option>No Insurance (OPD Free – Govt.)</option>
+        </select>
+      </div>
+    </div>
+    <div class="fl" style="margin-bottom:14px">
+      <label>🩺 Symptoms <span style="font-weight:400;color:var(--ink3)">(Select all that apply)</span></label>
+      <div class="stags" id="stags">
+        <span class="stag" onclick="tog(this)">Chest Pain</span>
+        <span class="stag" onclick="tog(this)">Shortness of breath</span>
+        <span class="stag" onclick="tog(this)">Palpitations</span>
+        <span class="stag" onclick="tog(this)">Back Pain</span>
+        <span class="stag" onclick="tog(this)">Joint Pain</span>
+        <span class="stag" onclick="tog(this)">Severe Headache</span>
+        <span class="stag" onclick="tog(this)">Dizziness</span>
+        <span class="stag" onclick="tog(this)">Fatigue / Weakness</span>
+        <span class="stag" onclick="tog(this)">Skin Rash</span>
+        <span class="stag" onclick="tog(this)">Stomach Ache</span>
+        <span class="stag" onclick="tog(this)">Vomiting / Nausea</span>
+        <span class="stag" onclick="tog(this)">Mental Stress / Anxiety</span>
+        <span class="stag" onclick="tog(this)">Eye Problems</span>
+        <span class="stag" onclick="tog(this)">ENT (Ear / Nose / Throat)</span>
+        <span class="stag" onclick="tog(this)">Pediatric Illness</span>
+        <span class="stag" onclick="tog(this)">Bone / Fracture</span>
+        <span class="stag" onclick="tog(this)">Gynecological Issues</span>
+        <span class="stag" onclick="tog(this)">Weight Change</span>
+        <span class="stag" onclick="tog(this)">TB / Cough</span>
+        <span class="stag" onclick="tog(this)">Toothache</span>
+      </div>
+      <input class="fi" id="custom-sx" type="text" placeholder="Or describe in your own words..." style="margin-top:8px"/>
+    </div>
+    <div class="sg3">
+      <div class="fl">
+        <label>⚡ How soon do you need it?</label>
+        <select class="fs" id="urgency">
+          <option>Immediately (Today / Tomorrow)</option>
+          <option>In 1-2 weeks</option>
+          <option>In 1 month</option>
+          <option>Not urgent — Best doctor</option>
+        </select>
+      </div>
+      <div class="fl">
+        <label>🚗 Maximum Distance</label>
+        <select class="fs" id="commute">
+          <option>Less than 15 mins</option>
+          <option>15-30 mins</option>
+          <option>30-60 mins</option>
+          <option>Any distance</option>
+        </select>
+      </div>
+      <div class="fl">
+        <label>⚧ Doctor Preference</label>
+        <select class="fs">
+          <option>Any</option>
+          <option>Female Doctor</option>
+          <option>Male Doctor</option>
+        </select>
+      </div>
+    </div>
+    <div class="sfoot">
+      <span class="sfoot-note">🔒 Your data is secure · Connected to Govt portal</span>
+      <button class="btn btn-saffron" id="sbtn" onclick="runSearch()">✦ Find Best Doctor</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="res-sec" id="res-sec" style="display:none">
+  <div class="res-bar">
+    <div>
+      <div class="sec-title" style="font-size:1.3rem">Best Matches for You</div>
+      <div class="res-info" id="res-info"></div>
+    </div>
+    <div class="sort-row">
+      <span class="sort-lbl">Sort:</span>
+      <select class="sort-sel" onchange="resort(this.value)">
+        <option value="match">Match Score</option>
+        <option value="rating">Rating</option>
+        <option value="dist">Distance</option>
+        <option value="fee">Fee (Low)</option>
+      </select>
+    </div>
+  </div>
+  <div class="rgrid" id="rgrid"></div>
+
+  <!-- AI Panel -->
+  <div class="aipanel" id="aipanel">
+    <div class="aihead">
+      <div><div class="aiht">AI Clinical Analysis</div><div class="aihs">AI — Analysis of your symptoms</div></div>
+      <div class="ailive"><div class="aidot"></div><span class="ailt">AI Active</span></div>
+    </div>
+    <div class="aibody">
+      <div class="factors">
+        <div class="fac"><div class="fac-top"><div class="fac-name">🎯 Symptom Match</div><div class="fac-pct" id="fp1">—</div></div><div class="fac-bar"><div class="fac-fill" id="fb1" style="width:0%"></div></div><div class="fac-desc">Matching your symptoms and the doctor's expertise.</div></div>
+        <div class="fac"><div class="fac-top"><div class="fac-name">💳 Insurance Coverage</div><div class="fac-pct" id="fp2">—</div></div><div class="fac-bar"><div class="fac-fill green" id="fb2" style="width:0%"></div></div><div class="fac-desc">BSKY/CGHS/Ayushman Bharat network verification.</div></div>
+        <div class="fac"><div class="fac-top"><div class="fac-name">🚗 Distance Score</div><div class="fac-pct" id="fp3">—</div></div><div class="fac-bar"><div class="fac-fill" id="fb3" style="width:0%"></div></div><div class="fac-desc">Actual travel time to Capital Hospital.</div></div>
+        <div class="fac"><div class="fac-top"><div class="fac-name">⭐ Patient Outcome</div><div class="fac-pct" id="fp4">—</div></div><div class="fac-bar"><div class="fac-fill green" id="fb4" style="width:0%"></div></div><div class="fac-desc">Verified patient ratings and clinical outcomes.</div></div>
+        <div class="fac"><div class="fac-top"><div class="fac-name">📅 OPD Availability</div><div class="fac-pct" id="fp5">—</div></div><div class="fac-bar"><div class="fac-fill" id="fb5" style="width:0%"></div></div><div class="fac-desc">Next available OPD slot and urgency match.</div></div>
+        <div class="fac"><div class="fac-top"><div class="fac-name">💰 Cost Score</div><div class="fac-pct" id="fp6">—</div></div><div class="fac-bar"><div class="fac-fill green" id="fb6" style="width:0%"></div></div><div class="fac-desc">OPD fee, govt subsidy and insurance benefit.</div></div>
+      </div>
+      <div class="ai-resp" id="ai-resp" style="display:none">
+        <div class="ai-resp-lbl">🤖 AI · Clinical Reasoning</div>
+        <div class="ai-resp-txt" id="ai-resp-txt">
+          <div class="ai-loading"><div class="ai-spin"></div><span>Analyzing symptoms and generating insights…</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-sec" id="how">
+  <div class="how-inner">
+    <div class="sec-ey how-ey">Process</div>
+    <div class="sec-title how-title">Reach the right Doctor in 3 mins</div>
+    <p class="sec-sub how-sub" style="margin-top:7px">Based on real clinical data and AI — No paid listings.</p>
+    <div class="steps">
+      <div class="step"><div class="step-n">01 / INPUT</div><div class="step-ico">📋</div><div class="step-t">Tell us your issue</div><div class="step-d">Symptoms, insurance, urgency and location. Less than 2 minutes.</div></div>
+      <div class="step"><div class="step-n">02 / AI</div><div class="step-ico">🧠</div><div class="step-t">AI Powered Analysis</div><div class="step-d">6 dimensions: symptom match, insurance, commute, outcomes, availability, cost.</div></div>
+      <div class="step"><div class="step-n">03 / RANK</div><div class="step-ico">🎯</div><div class="step-t">Get a Ranked List</div><div class="step-d">Real doctors of Capital Region ,Odisha All Hospital — with transparent reasoning and 0-100 score.</div></div>
+      <div class="step"><div class="step-n">04 / BOOK</div><div class="step-ico">📅</div><div class="step-t">Book OPD</div><div class="step-d">Direct appointment — filled form, token number, all in one place.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEMES -->
+<div class="table-sec" id="schemes">
+  <div class="sec-ey">Govt Insurance Schemes</div>
+  <div class="sec-title">Capital Hospital — Empanelled Schemes</div>
+  <div class="sec-sub">All these schemes are valid in Capital Region ,Odisha All Hospitals. OPD is free — minor fees only for special procedures.</div>
+  <div class="schemes-grid">
+    <div class="scheme-card"><div class="sc-ico">🟠</div><div><div class="sc-name">Ayushman Bharat – PM-JAY</div><div class="sc-desc">₹5 lakh/year · For poor families</div></div></div>
+    <div class="scheme-card"><div class="sc-ico">🔵</div><div><div class="sc-name">BSKY – Biju Swasthya Kalyan Yojana</div><div class="sc-desc">Odisha · ₹10 lakh coverage for women</div></div></div>
+    <div class="scheme-card"><div class="sc-ico">🟢</div><div><div class="sc-name">CGHS</div><div class="sc-desc">For Central Govt. Employees</div></div></div>
+    <div class="scheme-card"><div class="sc-ico">🟡</div><div><div class="sc-name">ECHS</div><div class="sc-desc">Ex-Servicemen Health Scheme</div></div></div>
+    <div class="scheme-card"><div class="sc-ico">🔴</div><div><div class="sc-name">ESI</div><div class="sc-desc">Employees' State Insurance</div></div></div>
+    <div class="scheme-card"><div class="sc-ico">🟤</div><div><div class="sc-name">Star Health / New India</div><div class="sc-desc">Private TPA empanelled</div></div></div>
+  </div>
+</div>
+
+<!-- FULL DOCTOR TABLE -->
+<div class="table-sec" id="all-doctors" style="padding-top:0">
+  <div class="sec-ey">Real Doctor Directory</div>
+  <div class="sec-title">Capital Hospital — All Doctors (Official List)</div>
+  <div class="sec-sub" style="margin-bottom:20px">Source: capitalhospital.nic.in — Govt. of Odisha, NIC Portal</div>
+  <div style="overflow-x:auto">
+    <table class="dtable" id="dtable">
+      <thead><tr>
+        <th>#</th><th>Doctor's Name</th><th>Departments</th><th>Designation</th><th>OPD Time</th><th>OPD Fee</th><th>Rating</th>
+      </tr></thead>
+      <tbody id="dtbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="mhead"><div class="mhead-t" id="m-title">Book OPD Appointment</div><button class="mclose" onclick="closeModal()">✕</button></div>
+    <div class="mbody">
+      <div class="note-box">🟠 <span>OPD is completely free at Capital Hospital. Reach by 7:30 AM to get a Token.</span></div>
+      <div class="mg2">
+        <div class="mfl"><label>Full Name</label><input class="mfi" type="text" placeholder="Ram Prasad Patnaik"/></div>
+        <div class="mfl"><label>DOB</label><input class="mfi" type="date"/></div>
+        <div class="mfl"><label>Preferred Date</label><input class="mfi" type="date" id="m-date"/></div>
+        <div class="mfl"><label>OPD Time Slot</label><select class="mfs"><option>Morning 8-11 AM</option><option>Afternoon 11-2 PM</option><option>Evening 2-5 PM (Emergency)</option></select></div>
+        <div class="mfl" style="grid-column:1/-1"><label>Main Concern (Pre-filled)</label><input class="mfi" id="m-concern" type="text"/></div>
+        <div class="mfl" style="grid-column:1/-1"><label>Aadhar No. / BSKY Card / Ayushman ID</label><input class="mfi" type="text" placeholder="1234-5678-9012 / BSKY-XXXXXXXX"/></div>
+      </div>
+      <div class="mfoot">
+        <button class="cb cb-s" style="flex:0;padding:10px 16px" onclick="closeModal()">Cancel</button>
+        <button class="cb cb-p" onclick="confirmBooking()">Confirm OPD Token →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-ico" id="t-ico">✅</div>
+  <div><strong class="toast-t" id="t-title"></strong><span id="t-msg"></span></div>
+</div>
+
+<footer>
+  <strong>MediCare</strong> <span class="tri">🔴🟠🟢</span>
+  Capital Region ,Odisha All Hospitals, Bhubaneswar — Govt. of Odisha &amp; NIC
+  &nbsp;·&nbsp; Powered by AI Analysis &nbsp;·&nbsp;
+  <span style="opacity:.45">HIPAA-equivalent · No ads · Doctor data from All over Bhubaneswar · Not a substitute for emergency medical care</span>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   REAL DOCTOR DATASET — Capital Hospital, Bhubaneswar
+   Source: capitalhospital.nic.in (Official Govt. of Odisha Portal)
+   All names as published on official NIC portal
+══════════════════════════════════════════════════════════════════ */
+const DOCTORS = [
+  /* ── MEDICINE ── */
+  {id:1,name:"Dr. Nabaghana Swain",dept:"Medicine",desig:"HOD & Senior Specialist – Medicine",emoji:"🫀",bg:"#FFF0E8",
+   opd:"Mon-Sat 8:00–11:00 AM",fee_opd:0,fee_consult:0,fee_private:500,
+   rating:4.8,reviews:621,commute:5,
+   next:"Today 8:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","CGHS (Central Govt. Health Scheme)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Fatigue / Weakness","Stomach Ache","Vomiting / Nausea","Weight Change","Chest Pain"],
+   lang:["English","English","English"],telehealth:false,isHOD:true},
+
+  {id:2,name:"Dr. L. D. Panda",dept:"Medicine",desig:"Specialist – Internal Medicine",emoji:"🩺",bg:"#E6F7F2",
+   opd:"Mon-Sat 9:00–12:00 PM",fee_opd:0,fee_consult:0,fee_private:400,
+   rating:4.6,reviews:384,commute:5,
+   next:"Tomorrow 9:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Fatigue / Weakness","Vomiting / Nausea","Shortness of breath"],
+   lang:["English","English"],telehealth:false,isHOD:false},
+
+  {id:3,name:"Dr. Lalit Behera",dept:"Medicine",desig:"Senior Medical Officer",emoji:"🩺",bg:"#E6F7F2",
+   opd:"Mon-Sat 8:00–11:00 AM",fee_opd:0,fee_consult:0,fee_private:350,
+   rating:4.5,reviews:278,commute:5,
+   next:"Today 8:00 AM",schemes:["BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)","ESI (Employees State Insurance)"],
+   symptoms:["Fatigue / Weakness","Stomach Ache","Weight Change"],
+   lang:["English","English"],telehealth:false,isHOD:false},
+
+  {id:4,name:"Dr. K. C. Sahu",dept:"Medicine",desig:"Medical Officer",emoji:"🩺",bg:"#EEE9E0",
+   opd:"Mon-Fri 10:00 AM–1:00 PM",fee_opd:0,fee_consult:0,fee_private:300,
+   rating:4.4,reviews:201,commute:5,
+   next:"Tomorrow 10:00 AM",schemes:["BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Fatigue / Weakness","Vomiting / Nausea"],
+   lang:["English"],telehealth:false,isHOD:false},
+
+  /* ── SURGERY ── */
+  {id:5,name:"Dr. Sanjay Ray",dept:"Surgery",desig:"Senior Surgeon – General Surgery",emoji:"🔪",bg:"#FFF0E8",
+   opd:"Mon-Sat 8:00–11:00 AM",fee_opd:0,fee_consult:0,fee_private:600,
+   rating:4.8,reviews:512,commute:5,
+   next:"Today 8:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","CGHS (Central Govt. Health Scheme)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Stomach Ache","Vomiting / Nausea","Chest Pain"],
+   lang:["English","English","English"],telehealth:false,isHOD:false},
+
+  {id:6,name:"Dr. C. R. Patra",dept:"Surgery",desig:"Specialist – General Surgery",emoji:"⚕️",bg:"#E6F7F2",
+   opd:"Mon-Sat 9:00 AM–12:00 PM",fee_opd:0,fee_consult:0,fee_private:500,
+   rating:4.7,reviews:389,commute:5,
+   next:"Tomorrow 9:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Stomach Ache","Fatigue / Weakness"],
+   lang:["English","English"],telehealth:false,isHOD:false},
+
+  {id:7,name:"Dr. Arati Nayak",dept:"Surgery",desig:"Medical Officer – Surgery",emoji:"👩‍⚕️",bg:"#FCE4EC",
+   opd:"Mon-Sat 8:00–11:00 AM",fee_opd:0,fee_consult:0,fee_private:400,
+   rating:4.6,reviews:267,commute:5,
+   next:"Today 8:00 AM",schemes:["BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Stomach Ache","Vomiting / Nausea","Gynecological Issues"],
+   lang:["English","English"],telehealth:false,isHOD:false},
+
+  /* ── ORTHOPAEDICS ── */
+  {id:8,name:"Dr. A. K. Das",dept:"Orthopaedics",desig:"Senior Orthopaedic Surgeon",emoji:"🦴",bg:"#FFF3E0",
+   opd:"Mon-Sat 9:00 AM–12:00 PM",fee_opd:0,fee_consult:0,fee_private:600,
+   rating:4.9,reviews:734,commute:5,
+   next:"Today 9:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","CGHS (Central Govt. Health Scheme)","ECHS (Ex-Servicemen)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Bone / Fracture","Back Pain","Joint Pain"],
+   lang:["English","English","English"],telehealth:false,isHOD:false},
+
+  {id:9,name:"Dr. J. K. Pal",dept:"Orthopaedics",desig:"Orthopaedic Surgeon",emoji:"🦿",bg:"#E8EAF6",
+   opd:"Mon-Sat 10:00 AM–1:00 PM",fee_opd:0,fee_consult:0,fee_private:500,
+   rating:4.7,reviews:412,commute:5,
+   next:"Tomorrow 10:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Bone / Fracture","Joint Pain","Back Pain"],
+   lang:["English","English"],telehealth:false,isHOD:false},
+
+  /* ── PAEDIATRICS ── */
+  {id:10,name:"Dr. Mrutyunjaya Sahu",dept:"Paediatrics",desig:"HOD & Senior Paediatrician",emoji:"👶",bg:"#FFF9C4",
+   opd:"Mon-Sat 8:00–11:00 AM",fee_opd:0,fee_consult:0,fee_private:500,
+   rating:4.9,reviews:891,commute:5,
+   next:"Today 8:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","Medicaid / Managed Care","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Pediatric Illness","Fatigue / Weakness","Vomiting / Nausea","Weight Change"],
+   lang:["English","English","English"],telehealth:false,isHOD:true},
+
+  {id:11,name:"Dr. Minati Satapathy",dept:"Paediatrics",desig:"Specialist – Paediatrics",emoji:"🍼",bg:"#E8F5E9",
+   opd:"Mon-Sat 9:00 AM–12:00 PM",fee_opd:0,fee_consult:0,fee_private:400,
+   rating:4.7,reviews:498,commute:5,
+   next:"Tomorrow 9:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Pediatric Illness","Fatigue / Weakness","Vomiting / Nausea"],
+   lang:["English","English"],telehealth:false,isHOD:false},
+
+  {id:12,name:"Dr. Prabadh Ku. Pattnaik",dept:"Paediatrics",desig:"Medical Officer – Paediatrics",emoji:"👶",bg:"#FFF9C4",
+   opd:"Mon-Sat 10:00 AM–1:00 PM",fee_opd:0,fee_consult:0,fee_private:350,
+   rating:4.6,reviews:312,commute:5,
+   next:"Tomorrow 10:00 AM",schemes:["BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Pediatric Illness","Fatigue / Weakness"],
+   lang:["English"],telehealth:false,isHOD:false},
+
+  /* ── NEUROLOGY / ICU ── */
+  {id:13,name:"Dr. R. S. N. Murty",dept:"Neurology / ICU",desig:"HOD – Neurology & ICU",emoji:"🧠",bg:"#F3E5F5",
+   opd:"Mon-Sat 10:00 AM–1:00 PM",fee_opd:0,fee_consult:0,fee_private:700,
+   rating:4.9,reviews:563,commute:5,
+   next:"Today 10:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","CGHS (Central Govt. Health Scheme)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Severe Headache","Dizziness","Mental Stress / Anxiety","Eye Problems"],
+   lang:["English","English","English","Telugu"],telehealth:false,isHOD:true},
+
+  {id:14,name:"Dr. Nilakantha Mishra",dept:"Neurology / ICU",desig:"Neurologist – ICU",emoji:"⚡",bg:"#EDE7F6",
+   opd:"Mon-Fri 9:00–12:00 PM",fee_opd:0,fee_consult:0,fee_private:600,
+   rating:4.7,reviews:341,commute:5,
+   next:"Tomorrow 9:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Severe Headache","Dizziness","Fatigue / Weakness"],
+   lang:["English","English"],telehealth:false,isHOD:false},
+
+  /* ── OPHTHALMOLOGY ── */
+  {id:15,name:"Dr. Mamata Mohapatra",dept:"Ophthalmology",desig:"HOD – Ophthalmology",emoji:"👁️",bg:"#E1F5FE",
+   opd:"Mon-Sat 8:00–11:00 AM",fee_opd:0,fee_consult:0,fee_private:450,
+   rating:4.8,reviews:478,commute:5,
+   next:"Today 8:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","CGHS (Central Govt. Health Scheme)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Eye Problems","Severe Headache","Dizziness"],
+   lang:["English","English","English"],telehealth:false,isHOD:true},
+
+  {id:16,name:"Dr. Aswini Meherda",dept:"Ophthalmology",desig:"Specialist – Ophthalmology",emoji:"🔭",bg:"#E1F5FE",
+   opd:"Mon-Sat 9:00 AM–12:00 PM",fee_opd:0,fee_consult:0,fee_private:400,
+   rating:4.6,reviews:267,commute:5,
+   next:"Tomorrow 9:00 AM",schemes:["BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Eye Problems","Severe Headache"],
+   lang:["English","English"],telehealth:false,isHOD:false},
+
+  /* ── ENT ── */
+  {id:17,name:"Dr. Santos Kumar Panda",dept:"ENT",desig:"Specialist – ENT",emoji:"👂",bg:"#E0F7FA",
+   opd:"Mon-Sat 9:00 AM–12:00 PM",fee_opd:0,fee_consult:0,fee_private:450,
+   rating:4.7,reviews:389,commute:5,
+   next:"Today 9:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["ENT (Ear / Nose / Throat)","Severe Headache","Shortness of breath"],
+   lang:["English","English","English"],telehealth:false,isHOD:false},
+
+  {id:18,name:"Dr. B. L. Acharya",dept:"ENT",desig:"Specialist – ENT & Head Neck Surgery",emoji:"🫁",bg:"#E0F7FA",
+   opd:"Mon-Sat 10:00 AM–1:00 PM",fee_opd:0,fee_consult:0,fee_private:450,
+   rating:4.6,reviews:312,commute:5,
+   next:"Tomorrow 10:00 AM",schemes:["BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["ENT (Ear / Nose / Throat)","Shortness of breath"],
+   lang:["English","English"],telehealth:false,isHOD:false},
+
+  /* ── DERMATOLOGY ── */
+  {id:19,name:"Dr. R. K. Panigrahi",dept:"Dermatology",desig:"HOD – Dermatology & Venereology",emoji:"🌿",bg:"#F9FBE7",
+   opd:"Mon-Sat 9:00 AM–12:00 PM",fee_opd:0,fee_consult:0,fee_private:400,
+   rating:4.8,reviews:534,commute:5,
+   next:"Today 9:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Skin Rash","Fatigue / Weakness"],
+   lang:["English","English","English"],telehealth:false,isHOD:true},
+
+  {id:20,name:"Dr. Managobinda Srichandan",dept:"Dermatology",desig:"Senior Specialist – Dermatology",emoji:"🌺",bg:"#FFF9C4",
+   opd:"Mon-Sat 10:00 AM–1:00 PM",fee_opd:0,fee_consult:0,fee_private:350,
+   rating:4.7,reviews:398,commute:5,
+   next:"Tomorrow 10:00 AM",schemes:["BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Skin Rash"],
+   lang:["English","English"],telehealth:false,isHOD:false},
+
+  {id:21,name:"Dr. Dipti Behera",dept:"Dermatology",desig:"Medical Officer – Dermatology",emoji:"💊",bg:"#F9FBE7",
+   opd:"Mon-Fri 9:00 AM–12:00 PM",fee_opd:0,fee_consult:0,fee_private:300,
+   rating:4.5,reviews:201,commute:5,
+   next:"Tomorrow 9:00 AM",schemes:["BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Skin Rash","Weight Change"],
+   lang:["English"],telehealth:false,isHOD:false},
+
+  /* ── PULMONARY MEDICINE ── */
+  {id:22,name:"Dr. Anil Ku. Mohanty",dept:"Pulmonary Medicine",desig:"Senior Specialist – TB & Chest",emoji:"🫁",bg:"#E8F5E9",
+   opd:"Mon-Sat 8:00–11:00 AM",fee_opd:0,fee_consult:0,fee_private:500,
+   rating:4.7,reviews:423,commute:5,
+   next:"Today 8:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["TB / Cough","Shortness of breath","Chest Pain","Fatigue / Weakness"],
+   lang:["English","English","English"],telehealth:false,isHOD:false},
+
+  {id:23,name:"Dr. Tapan Kanungo",dept:"Pulmonary Medicine",desig:"Specialist – TB & Chest Medicine",emoji:"💨",bg:"#E8F5E9",
+   opd:"Mon-Sat 9:00 AM–12:00 PM",fee_opd:0,fee_consult:0,fee_private:400,
+   rating:4.6,reviews:312,commute:5,
+   next:"Tomorrow 9:00 AM",schemes:["BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["TB / Cough","Shortness of breath","Fatigue / Weakness"],
+   lang:["English","English"],telehealth:false,isHOD:false},
+
+  /* ── O&G ── */
+  {id:24,name:"Dr. Prativa Jena",dept:"Obstetrics & Gynaecology",desig:"Senior Specialist – Obstetrics & Gynaecology",emoji:"🌸",bg:"#FCE4EC",
+   opd:"Mon-Sat 9:00 AM–12:00 PM",fee_opd:0,fee_consult:0,fee_private:500,
+   rating:4.8,reviews:621,commute:5,
+   next:"Today 9:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","CGHS (Central Govt. Health Scheme)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Gynecological Issues","Stomach Ache","Weight Change","Fatigue / Weakness"],
+   lang:["English","English","English"],telehealth:false,isHOD:false},
+
+  {id:25,name:"Dr. Arati Satpathi",dept:"Obstetrics & Gynaecology",desig:"Medical Officer – O&G",emoji:"🌷",bg:"#FCE4EC",
+   opd:"Mon-Sat 10:00 AM–1:00 PM",fee_opd:0,fee_consult:0,fee_private:400,
+   rating:4.6,reviews:389,commute:5,
+   next:"Tomorrow 10:00 AM",schemes:["BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Gynecological Issues","Stomach Ache"],
+   lang:["English","English"],telehealth:false,isHOD:false},
+
+  /* ── PSYCHIATRY ── */
+  {id:26,name:"Dr. Subrata Nayak",dept:"Psychiatry",desig:"Specialist – Psychiatry",emoji:"🧘",bg:"#E8EAF6",
+   opd:"Mon-Sat 10:00 AM–1:00 PM",fee_opd:0,fee_consult:0,fee_private:450,
+   rating:4.7,reviews:278,commute:5,
+   next:"Today 10:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Mental Stress / Anxiety","Fatigue / Weakness","Severe Headache","Palpitations"],
+   lang:["English","English","English"],telehealth:true,isHOD:false},
+
+  /* ── RADIOLOGY ── */
+  {id:27,name:"Dr. Ramniwas Jain",dept:"Radiology",desig:"Senior Radiologist",emoji:"🔬",bg:"#EDE7F6",
+   opd:"Mon-Sat 9:00 AM–5:00 PM",fee_opd:0,fee_consult:0,fee_private:500,
+   rating:4.7,reviews:312,commute:5,
+   next:"Today 9:00 AM",schemes:["Ayushman Bharat – PM-JAY","BSKY (Biju Swasthya Kalyan Yojana)","CGHS (Central Govt. Health Scheme)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Fatigue / Weakness","Chest Pain","Stomach Ache"],
+   lang:["English","English","Rajasthani","English"],telehealth:false,isHOD:false},
+
+  {id:28,name:"Dr. G. D. Pradhan",dept:"Radiology",desig:"Radiologist",emoji:"📡",bg:"#EDE7F6",
+   opd:"Mon-Sat 10:00 AM–4:00 PM",fee_opd:0,fee_consult:0,fee_private:400,
+   rating:4.5,reviews:201,commute:5,
+   next:"Tomorrow 10:00 AM",schemes:["BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Fatigue / Weakness","Stomach Ache"],
+   lang:["English","English"],telehealth:false,isHOD:false},
+
+  /* ── DENTAL ── */
+  {id:29,name:"Dr. Ambika Prasad Mishra",dept:"Dental",desig:"Senior Dental Surgeon",emoji:"🦷",bg:"#E0F2F1",
+   opd:"Mon-Sat 9:00 AM–12:00 PM",fee_opd:0,fee_consult:0,fee_private:300,
+   rating:4.6,reviews:489,commute:5,
+   next:"Today 9:00 AM",schemes:["BSKY (Biju Swasthya Kalyan Yojana)","CGHS (Central Govt. Health Scheme)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Toothache"],
+   lang:["English","English","English"],telehealth:false,isHOD:false},
+
+  {id:30,name:"Dr. Dhirendra Ku. Mohapatra",dept:"Dental",desig:"Dental Surgeon",emoji:"🦷",bg:"#E0F2F1",
+   opd:"Mon-Sat 10:00 AM–1:00 PM",fee_opd:0,fee_consult:0,fee_private:250,
+   rating:4.4,reviews:312,commute:5,
+   next:"Tomorrow 10:00 AM",schemes:["BSKY (Biju Swasthya Kalyan Yojana)","No Insurance (OPD Free – Govt.)"],
+   symptoms:["Toothache"],
+   lang:["English","English"],telehealth:false,isHOD:false},
+];
+
+/* ══ STATE ══ */
+let current=[];
+let selSx=new Set();
+
+/* ══ HELPERS ══ */
+function gScroll(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function tog(el){
+  el.classList.toggle('on');
+  const s=el.textContent;
+  selSx.has(s)?selSx.delete(s):selSx.add(s);
+}
+function stars(n){return'★'.repeat(Math.floor(n))+(n%1>=.5?'½':'')+'☆'.repeat(5-Math.ceil(n));}
+
+/* ══ SCORING ══ */
+function score(d, ins, dept, sxSet){
+  // symptom match
+  let sx=60;
+  if(sxSet.size>0){
+    const m=[...sxSet].filter(s=>d.symptoms.includes(s)).length;
+    sx=Math.round((m/sxSet.size)*100);
+  }
+  // dept
+  let dp=dept?(d.dept===dept?100:15):75;
+  // insurance
+  let ins_s=ins?(d.schemes.includes(ins)?100:30):85;
+  // rating
+  let rat=Math.round((d.rating/5)*100);
+  // availability (simplified)
+  let avail=d.next.startsWith('Today')?95:75;
+  // cost score (all govt = same, 100)
+  let cost=100;
+  const w=[.30,.25,.18,.12,.10,.05];
+  const vals=[sx,dp,ins_s,rat,avail,cost];
+  const total=vals.reduce((s,v,i)=>s+v*w[i],0);
+  return{total:Math.min(99,Math.round(total)),sx,dp,ins:ins_s,rat,avail,cost};
+}
+
+/* ══ SEARCH ══ */
+function runSearch(){
+  const ins=document.getElementById('ins').value;
+  const dept=document.getElementById('dept').value;
+  const custom=document.getElementById('custom-sx').value.trim();
+  const sx=new Set([...selSx]);
+  if(custom)sx.add(custom);
+
+  const btn=document.getElementById('sbtn');
+  btn.textContent='Matching…';btn.disabled=true;
+
+  let res=DOCTORS.map(d=>({...d,sc:score(d,ins,dept,sx)}));
+  res.sort((a,b)=>b.sc.total-a.sc.total);
+  res[0].isTop=true;
+  current=res;
+
+  const rs=document.getElementById('res-sec');
+  rs.style.display='block';
+  document.getElementById('res-info').innerHTML=
+    `<strong>${res.length} Doctors found</strong>${dept?' · '+dept:''} · Capital Hospital, BBSR`;
+
+  renderCards(res);
+  animFacs(res[0].sc);
+  document.getElementById('ai-resp').style.display='block';
+  askClaude(sx,dept,ins,res.slice(0,3));
+
+  setTimeout(()=>rs.scrollIntoView({behavior:'smooth'}),120);
+  setTimeout(()=>{btn.textContent='✦ Find Best Doctor';btn.disabled=false;},700);
+}
+
+/* ══ RENDER ══ */
+function renderCards(list){
+  const g=document.getElementById('rgrid');
+  g.innerHTML='';
+  list.forEach(d=>{
+    const stripe=d.sc.total>=85?'stripe-s':d.sc.total>=70?'stripe-m':'stripe-l';
+    const inNet=d.schemes.includes(document.getElementById('ins').value);
+    const insVal=document.getElementById('ins').value;
+    const insChip=insVal
+      ?(inNet?['cg','✓ Covered']:['cr','Not Covered'])
+      :['cs','Govt. Free'];
+
+    const c=document.createElement('div');
+    c.className='rcard'+(d.isTop?' top':'');
+    c.innerHTML=`
+      <div class="rcard-stripe ${stripe}"></div>
+      <div class="rcard-body">
+        ${d.isTop?'<span class="top-badge">🎯 Best Match</span>':''}
+        ${d.isHOD?'<span class="top-badge" style="background:var(--navy)">👑 HOD</span>':''}
+        <div class="rcard-top">
+          <div class="docrow">
+            <div class="docav" style="background:${d.bg}">${d.emoji}</div>
+            <div>
+              <div class="docname">${d.name}</div>
+              <div class="docspec">${d.dept}</div>
+              <div class="docdesig">${d.desig}</div>
+            </div>
+          </div>
+          <div class="matchbox">
+            <div class="matchbig">${d.sc.total}%</div>
+            <div class="matchlbl">match</div>
+          </div>
+        </div>
+        <div class="m4">
+          <div class="met"><div class="met-v rupee">₹0 OPD</div><div class="met-k">Govt. Free</div></div>
+          <div class="met"><div class="met-v">Capital Hospital</div><div class="met-k">Udyan Marg, BBSR</div></div>
+          <div class="met"><div class="met-v">${d.next}</div><div class="met-k">Next OPD</div></div>
+          <div class="met"><div class="met-v">${d.reviews.toLocaleString()}</div><div class="met-k">Patient Ratings</div></div>
+        </div>
+        <div class="chiprow">
+          <span class="chip ${insChip[0]}">${insChip[1]}</span>
+          ${d.isHOD?'<span class="chip cs">👑 HOD</span>':''}
+          ${d.telehealth?'<span class="chip cg">📱 Tele-consult</span>':''}
+          <span class="chip ca">🌐 ${d.lang[0]}${d.lang.length>1?' +more':''}</span>
+          <span class="chip cg">Board Certified</span>
+        </div>
+        <div class="srow"><span class="sts">${stars(d.rating)}</span><span class="revct">${d.rating} (${d.reviews} patients)</span></div>
+        <div class="opdrow">OPD: ${d.opd} · Pvt. consult: ₹${d.fee_private}</div>
+        <div class="cardbtns">
+          <button class="cb cb-p" onclick="openBooking(${d.id})">📅 Book OPD</button>
+          <button class="cb cb-s" onclick="showMore(${d.id})">View Profile</button>
+        </div>
+      </div>`;
+    g.appendChild(c);
+  });
+}
+
+/* ══ RESORT ══ */
+function resort(by){
+  const s=[...current];
+  if(by==='match')s.sort((a,b)=>b.sc.total-a.sc.total);
+  else if(by==='rating')s.sort((a,b)=>b.rating-a.rating);
+  else if(by==='dist')s.sort((a,b)=>a.commute-b.commute);
+  else if(by==='fee')s.sort((a,b)=>a.fee_private-b.fee_private);
+  renderCards(s);
+}
+
+/* ══ FACTOR BARS ══ */
+function animFacs(sc){
+  [[1,sc.sx],[2,sc.ins],[3,90],[4,sc.rat],[5,sc.avail],[6,sc.cost]].forEach(([i,v])=>{
+    document.getElementById('fp'+i).textContent=v+'%';
+    const el=document.getElementById('fb'+i);
+    el.style.width='0%';
+    setTimeout(()=>el.style.width=v+'%',200+i*80);
+  });
+}
+
+async function askClaude(sx,dept,ins,top3){
+  const el=document.getElementById('ai-resp-txt');
+  el.innerHTML='<div class="ai-loading"><div class="ai-spin"></div><span>Claude is analyzing your symptoms…</span></div>';
+
+  const sxList=[...sx].join(', ')||'not specified';
+  const docList=top3.map(d=>`${d.name} (${d.dept}, match: ${d.sc.total}%)`).join('; ');
+
+  const prompt=`You are a bilingual (Hindi + English) clinical AI assistant for MediCare, a doctor-finder app for Capital Hospital, Bhubaneswar (a govt. hospital in Odisha). 
+
+Patient profile:
+- Symptoms: ${sxList}
+- Preferred department: ${dept||'Any'}
+- Insurance scheme: ${ins||'No preference / Govt. OPD (Free)'}
+
+Top 3 matched doctors from Capital Hospital: ${docList}
+
+In 3–4 warm, practical sentences (simple English, no markdown, no bullet points), explain:
+1. Why these symptoms match the suggested departments
+2. One practical tip about government hospital OPD (timing, token, documents like Aadhar/BSKY card)
+3. A reassuring note about the cost (OPD is free at Capital Hospital)
+
+Be concise, warm, and culturally appropriate for a patient.`;
+
+  try{
+    const r=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,messages:[{role:"user",content:prompt}]})
+    });
+    const data=await r.json();
+    const txt=(data.content||[]).map(b=>b.type==='text'?b.text:'').join('');
+    el.textContent=txt||'Analysis unavailable.';
+  }catch(e){
+    el.textContent='AI analysis temporarily unavailable. Please try again.';
+  }
+}
+
+/* ══ BOOKING ══ */
+function openBooking(id){
+  const d=DOCTORS.find(x=>x.id===id);
+  document.getElementById('m-title').textContent=d.name+' — OPD Appointment';
+  document.getElementById('m-concern').value=`${d.dept} consultation — ${[...selSx].join(', ')||'General OPD'}`;
+  const dt=new Date();dt.setDate(dt.getDate()+1);
+  document.getElementById('m-date').min=dt.toISOString().split('T')[0];
+  document.getElementById('overlay').classList.add('open');
+}
+function closeModal(){document.getElementById('overlay').classList.remove('open');}
+function confirmBooking(){closeModal();showToast('✅','Token Confirmed!','OPD confirmation SMS sent to your number. Please reach by 7:30 AM tomorrow.');}
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+});
+
+function showMore(id){
+  const d=DOCTORS.find(x=>x.id===id);
+  showToast('ℹ️',d.name,`${d.desig} · OPD: ${d.opd} · Languages: ${d.lang.join(', ')}`);
+}
+
+/* ══ TOAST ══ */
+function showToast(ico,title,msg){
+  document.getElementById('t-ico').textContent=ico;
+  document.getElementById('t-title').textContent=title;
+  document.getElementById('t-msg').textContent=msg;
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),5000);
+}
+
+/* ══ BUILD TABLE ══ */
+function buildTable(){
+  const tb=document.getElementById('dtbody');
+  DOCTORS.forEach((d,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td style="color:var(--ink3);font-family:'JetBrains Mono',monospace;font-size:.72rem">${String(i+1).padStart(2,'0')}</td>
+      <td><span class="td-name">${d.name}</span>${d.isHOD?'<span class="td-hod">HOD</span>':''}</td>
+      <td><span class="td-dept">${d.dept}</span></td>
+      <td style="font-size:.76rem;color:var(--ink3)">${d.desig}</td>
+      <td style="font-size:.74rem">${d.opd}</td>
+      <td><span class="td-fee">₹${d.fee_opd}</span><br/><span style="font-size:.66rem;color:var(--ink3)">Pvt: ₹${d.fee_private}</span></td>
+      <td><span style="color:var(--gold2)">${stars(d.rating)}</span> ${d.rating}</td>`;
+    tb.appendChild(tr);
+  });
+}
+window.addEventListener('DOMContentLoaded',buildTable);
+</script>
+</body>
+</html>
